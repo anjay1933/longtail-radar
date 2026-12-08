@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongTail Radar — Solana Exit-Liquidity Digest</title>
+<meta name="description" content="Which Solana long-tail tokens have real exit liquidity, and which are paper. Daily digest + wallet exposure audit. Data by CoinGecko.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%2334d399' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%2334d399'/></svg>">
+</head><body>
+<header>
+  <div class="brand"><span class="radar-dot"></span><div>
+    <h1>LongTail <em>Radar</em></h1>
+    <p>Solana exit-liquidity digest · paper liquidity vs. a real way out</p></div></div>
+  <div class="head-right">
+    <span id="mode" class="pill">connecting…</span>
+    <button id="connectBtn" class="btn primary">Connect wallet</button>
+  </div>
+</header>
+<nav>
+  <button data-tab="radar" class="tab active">📡 Radar</button>
+  <button data-tab="digest" class="tab">🗞 Daily Digest</button>
+  <button data-tab="wallet" class="tab">🩻 Wallet X-Ray</button>
+  <span class="nav-note">Exit Score is our model, not a CoinGecko field · Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></span>
+</nav>
+
+<main>
+<section id="tab-radar">
+  <div id="stats" class="stats"></div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search symbol or paste token address…">
+    <div class="chips" id="classChips">
+      <button data-k="" class="chip active">All</button><button data-k="Deep" class="chip deep">Deep</button>
+      <button data-k="Tradable" class="chip tradable">Tradable</button><button data-k="Thin" class="chip thin">Thin</button>
+      <button data-k="Trap" class="chip trap">Trap</button></div>
+    <label>Min liquidity <select id="minLiq"><option value="0">any</option><option value="10000">$10k</option>
+      <option value="50000" selected>$50k</option><option value="250000">$250k</option><option value="1000000">$1M</option></select></label>
+    <label>Sort <select id="sort"><option value="score">Exit Score</option><option value="volume24">Volume 24h</option>
+      <option value="liquidity">Liquidity</option><option value="churn">Churn ratio</option>
+      <option value="change24">24h move</option></select></label>
+    <button id="refresh" class="btn">↻ Refresh</button>
+  </div>
+  <div class="tablewrap"><table id="radarTable"><thead><tr>
+    <th>#</th><th>Token</th><th>Price</th><th>24h</th><th>Liquidity</th><th>Volume 24h</th>
+    <th>Churn<br><small>vol ÷ liq</small></th><th>Traders 24h</th><th>FDV ÷ Liq</th><th>Exit Score</th><th>Class</th><th>Flags</th>
+  </tr></thead><tbody id="rows"><tr><td colspan="12" class="loading">Scanning Solana pools…</td></tr></tbody></table></div>
+  <p class="foot">Universe: trending + top + new Solana pools via CoinGecko onchain data, best pool per token.
+  Churn ≫ 1 means volume is recycling through thin reserves — the classic paper-liquidity tell.</p>
+</section>
+
+<section id="tab-digest" hidden>
+  <div class="digest-head"><div><h2 id="digestTitle">Today's Long-Tail Digest</h2>
+  <p id="digestMeta" class="muted"></p></div>
+  <button id="copyDigest" class="btn primary">Copy brief for X / newsletter</button></div>
+  <div id="digestBody" class="digest-grid"><p class="loading">Writing the brief from live data…</p></div>
+</section>
+
+<section id="tab-wallet" hidden>
+  <div class="wallet-box">
+    <h2>How much of your bag can't actually exit?</h2>
+    <p class="muted">Connect Phantom/Solflare or paste any Solana address. Holdings are priced with
+    CoinGecko data and graded by the pool liquidity behind them. Read-only — no signing, ever.</p>
+    <div class="wallet-row"><input id="walletAddr" placeholder="Solana wallet address…">
+    <button id="scanWallet" class="btn primary">X-Ray this wallet</button></div>
+  </div>
+  <div id="walletResult"></div>
+</section>
+</main>
+
+<aside id="drawer" hidden><button id="drawerClose" class="btn">✕</button><div id="drawerBody"></div></aside>
+<footer>LongTail Radar · built for the CoinGecko × Superteam Long Tail hackathon (Analytics, Data &amp; Media) ·
+Market &amp; onchain data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> ·
+Scores, classes and flags are LongTail Radar's own model. Not financial advice.</footer>
+<script type="module" src="/app.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+{"description":"LongTail Radar — Solana exit-liquidity digest powered by CoinGecko API","engines":{"node":">=20"},"name":"longtail-radar","private":true,"scripts":{"dev":"node --watch server.mjs","start":"node server.mjs","test":"node test/smoke.mjs"},"type":"module","version":"1.0.0"}

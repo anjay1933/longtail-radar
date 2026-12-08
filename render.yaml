@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: longtail-radar
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.mjs
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false

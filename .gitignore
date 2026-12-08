@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+*.key
+*keypair*.json
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+.cache/
+
+# internal working docs + demo video (not part of the public repo)
+HANDOFF.md
+SUBMISSION.md
+SUBMISSION-PACK.md
+ANALYST-FORM.md
+demo/
