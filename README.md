@@ -12,10 +12,10 @@ $1.4k of reserves, and the chart will never tell you the exit is a keyhole.
 Built during the **CoinGecko × Superteam Long Tail hackathon** (1–15 Dec 2026),
 Analytics, Data & Media track.
 
-![Radar](screenshots/1-radar.png)
-![Daily Digest](screenshots/2-digest.png)
-![Token detail](screenshots/3-token.png)
-![Wallet X-Ray](screenshots/4-wallet.png)
+![Radar](screenshots/1-radar.png.jpg)
+![Daily Digest](screenshots/2-digest.png.jpg)
+![Token detail](screenshots/3-token.png.jpg)
+![Wallet X-Ray](screenshots/4-wallet.png.jpg)
 
 ## What it does
 
